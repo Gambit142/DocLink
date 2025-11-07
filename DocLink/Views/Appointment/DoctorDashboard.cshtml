@@ -1,0 +1,733 @@
+﻿@model List<DocLink.ViewModels.DoctorAppointmentViewModel>
+@using DocLink.Models
+@using System.Collections.Generic
+
+@{
+    ViewData["Title"] = "Doctor Dashboard";
+}
+
+<section class="container my-5 py-5 bg-gradient-to-b from-white to-gray-50 rounded-3xl shadow-lg animate__animated animate__fadeIn">
+    <h2 class="text-center text-3xl font-bold text-blue-600 mb-6">Doctor Dashboard</h2>
+
+    <!-- Appointment Sections -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <!-- Today's Appointments -->
+        <div class="bg-white rounded-2xl shadow-md p-4">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Today's Appointments</h3>
+            <div class="max-h-80 overflow-y-auto custom-scrollbar">
+                @{
+                    var todayAppointments = ViewBag.TodayAppointments as List<DocLink.ViewModels.DoctorAppointmentViewModel> ?? new List<DocLink.ViewModels.DoctorAppointmentViewModel>();
+                }
+                @if (!todayAppointments.Any())
+                {
+                    <p class="text-gray-500 italic">No appointments for today.</p>
+                }
+                else
+                {
+                    <ul class="space-y-3">
+                        @foreach (var appt in todayAppointments)
+                        {
+                            <li class="bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition-shadow shadow-sm flex justify-between items-center">
+                                <div>
+                                    <span class="font-medium">@appt.PatientName</span> - @appt.StartTime.ToString("hh:mm tt") (@appt.Status)
+                                    <p class="text-sm text-gray-600">@appt.HealthConcern</p>
+                                </div>
+                                <button class="view-details-btn text-blue-600 hover:text-blue-800" data-appt-id="@appt.Id" data-patient-name="@appt.PatientName" data-health-concern="@appt.HealthConcern" data-symptoms="@(appt.Symptoms ?? "None")" data-start-time="@appt.StartTime.ToString("g")" data-end-time="@appt.EndTime.ToString("g")" data-status="@appt.Status" data-note="@(appt.Note ?? "None")">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                </button>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+
+        <!-- Upcoming Appointments -->
+        <div class="bg-white rounded-2xl shadow-md p-4">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Upcoming Appointments</h3>
+            <div class="max-h-80 overflow-y-auto custom-scrollbar">
+                @{
+                    var upcomingAppointments = ViewBag.UpcomingAppointments as List<DocLink.ViewModels.DoctorAppointmentViewModel> ?? new List<DocLink.ViewModels.DoctorAppointmentViewModel>();
+                }
+                @if (!upcomingAppointments.Any())
+                {
+                    <p class="text-gray-500 italic">No upcoming appointments.</p>
+                }
+                else
+                {
+                    <ul class="space-y-3">
+                        @foreach (var appt in upcomingAppointments)
+                        {
+                            <li class="bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition-shadow shadow-sm flex justify-between items-center">
+                                <div>
+                                    <span class="font-medium">@appt.PatientName</span> - @appt.StartTime.ToString("MMM dd, hh:mm tt") (@appt.Status)
+                                    <p class="text-sm text-gray-600">@appt.HealthConcern</p>
+                                </div>
+                                <button class="view-details-btn text-blue-600 hover:text-blue-800" data-appt-id="@appt.Id" data-patient-name="@appt.PatientName" data-health-concern="@appt.HealthConcern" data-symptoms="@(appt.Symptoms ?? "None")" data-start-time="@appt.StartTime.ToString("g")" data-end-time="@appt.EndTime.ToString("g")" data-status="@appt.Status" data-note="@(appt.Note ?? "None")">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                </button>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+
+        <!-- Cancelled Appointments -->
+        <div class="bg-white rounded-2xl shadow-md p-4">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Cancelled Appointments</h3>
+            <div class="max-h-80 overflow-y-auto custom-scrollbar">
+                @{
+                    var cancelledAppointments = ViewBag.CancelledAppointments as List<DocLink.ViewModels.DoctorAppointmentViewModel> ?? new List<DocLink.ViewModels.DoctorAppointmentViewModel>();
+                }
+                @if (!cancelledAppointments.Any())
+                {
+                    <p class="text-gray-500 italic">No cancelled appointments.</p>
+                }
+                else
+                {
+                    <ul class="space-y-3">
+                        @foreach (var appt in cancelledAppointments)
+                        {
+                            <li class="bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition-shadow shadow-sm flex justify-between items-center">
+                                <div>
+                                    <span class="font-medium">@appt.PatientName</span> - @appt.StartTime.ToString("MMM dd, hh:mm tt")
+                                    <p class="text-sm text-gray-600">Note: @(appt.Note ?? "None")</p>
+                                </div>
+                                <button class="view-details-btn text-blue-600 hover:text-blue-800" data-appt-id="@appt.Id" data-patient-name="@appt.PatientName" data-health-concern="@appt.HealthConcern" data-symptoms="@(appt.Symptoms ?? "None")" data-start-time="@appt.StartTime.ToString("g")" data-end-time="@appt.EndTime.ToString("g")" data-status="@appt.Status" data-note="@(appt.Note ?? "None")">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                </button>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Form -->
+    <div class="mb-8 bg-white rounded-2xl shadow-md p-4">
+        <form asp-action="DoctorDashboard" method="get" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+                <input name="dateFilter" type="date" class="form-control w-full border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Filter by Date" />
+            </div>
+            <div>
+                <input name="patientName" type="text" class="form-control w-full border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Filter by Patient Name" />
+            </div>
+            <div>
+                <select name="visitType" class="form-select w-full border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    <option value="">Filter by Visit Type</option>
+                    @foreach (var concern in Enum.GetValues(typeof(HealthConcern)))
+                    {
+                        <option value="@concern">@concern</option>
+                    }
+                </select>
+            </div>
+            <div>
+                <button type="submit" class="btn bg-blue-600 text-white rounded-full w-full hover:bg-blue-700 transition-transform transform hover:-translate-y-1">Filter</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Calendar Section -->
+    <div class="bg-white rounded-2xl shadow-md p-6">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4" style="font-size: 2rem;">Appointment Calendar</h3>
+        <div id="calendar" class="bg-gray-50 p-4 rounded-xl shadow-inner"></div>
+    </div>
+
+    <!-- Manage Schedule Button -->
+    <div class="mt-6 text-center">
+        <a asp-action="Schedule" class="btn bg-blue-600 text-white rounded-full px-6 py-2 hover:bg-blue-700 transition-transform transform hover:-translate-y-1">Manage Schedule</a>
+    </div>
+</section>
+
+@section Scripts {
+    @Html.AntiForgeryToken()
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+    <script src="/lib/microsoft-signalr/signalr.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 4px;
+        }
+
+            .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+                background: #a0aec0;
+            }
+
+        section {
+            background: linear-gradient(180deg, #ffffff, #f8f9fa);
+        }
+
+        .form-control, .form-select {
+            transition: all 0.3s ease;
+        }
+
+            .form-control:focus, .form-select:focus {
+                border-color: #2563eb;
+                box-shadow: 0 0 8px rgba(37, 99, 235, 0.3);
+            }
+
+        .fc-daygrid-day:hover {
+            background-color: #e5e7eb;
+            transition: background-color 0.2s ease;
+        }
+
+        .fc-day-disabled {
+            background-color: #f8f9fa !important;
+            opacity: 0.6;
+        }
+
+        .fc-event-cancelled {
+            background-color: #f87171 !important;
+            border-color: #ef4444 !important;
+            color: white !important;
+            opacity: 0.8;
+        }
+
+        .modal-content {
+            border: none;
+            border-radius: 1rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(180deg, #ffffff, #f8f9fa);
+        }
+
+        .modal-header {
+            background: #2563eb;
+            color: white;
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+            padding: 1.5rem;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-footer {
+            border-top: none;
+            padding: 1.5rem;
+        }
+
+        /* Enhanced Calendar Styling */
+        .fc {
+            font-family: 'Inter', sans-serif;
+        }
+
+            .fc .fc-toolbar {
+                background: linear-gradient(90deg, #2563eb, #3b82f6);
+                color: white;
+                padding: 1rem;
+                border-radius: 0.75rem;
+                margin-bottom: 1.5rem;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+
+            .fc .fc-toolbar-title {
+                font-size: 1.5rem;
+                font-weight: 600;
+                color: #fff;
+            }
+
+            .fc .fc-button {
+                background-color: #ffffff;
+                color: #2563eb;
+                border: none;
+                border-radius: 0.5rem;
+                padding: 0.5rem 1rem;
+                transition: background-color 0.2s ease, transform 0.2s ease;
+            }
+
+                .fc .fc-button:hover {
+                    background-color: #e5e7eb;
+                    transform: translateY(-1px);
+                }
+
+                .fc .fc-button:focus {
+                    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+                }
+
+            .fc .fc-daygrid-day {
+                border-radius: 0.5rem;
+                transition: background-color 0.2s ease;
+            }
+
+            .fc .fc-daygrid-day-frame {
+                padding: 0.5rem;
+            }
+
+            .fc .fc-daygrid-day-top {
+                font-size: 0.9rem;
+                font-weight: 500;
+                color: #374151;
+            }
+
+            .fc .fc-daygrid-day:hover {
+                background-color: #f1f5f9;
+            }
+
+            .fc .fc-daygrid-day.fc-day-today {
+                background-color: #dbeafe;
+                border: 1px solid #3b82f6;
+            }
+
+            .fc .fc-event {
+                background-color: #3b82f6;
+                border: none;
+                border-radius: 0.5rem;
+                padding: 0.5rem;
+                color: white;
+                font-size: 0.9rem;
+                font-weight: 500;
+                cursor: pointer;
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+
+                .fc .fc-event:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                }
+
+            .fc .fc-event-cancelled {
+                background-color: #f87171 !important;
+                border: none !important;
+                opacity: 0.85;
+            }
+
+            .fc .fc-daygrid-event-dot {
+                border-color: #ffffff;
+            }
+
+            .fc .fc-daygrid-more-link {
+                color: #2563eb;
+                font-weight: 500;
+                text-decoration: none;
+            }
+
+                .fc .fc-daygrid-more-link:hover {
+                    color: #1d4ed8;
+                    text-decoration: underline;
+                }
+
+            .fc .fc-col-header-cell {
+                background-color: #f8f9fa;
+                color: #1f2937;
+                font-weight: 600;
+                padding: 0.75rem;
+                border-bottom: 2px solid #e5e7eb;
+            }
+
+            .fc .fc-scrollgrid {
+                border: 1px solid #e5e7eb;
+                border-radius: 0.75rem;
+                overflow: hidden;
+            }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var calendarEl = document.getElementById('calendar');
+            if (!calendarEl) {
+                console.error('Calendar element not found');
+                return;
+            }
+
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                events: {
+                    url: '/Appointment/GetDoctorAppointments',
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json'
+                    },
+                    failure: function (error) {
+                        console.error('Error fetching events:', error);
+                    },
+                    success: function (data) {
+                        console.log('Fetched events:', data);
+                    }
+                },
+                eventTimeFormat: {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                },
+                eventDidMount: function (info) {
+                    if (info.event.extendedProps.status === 'Cancelled') {
+                        info.el.classList.add('fc-event-cancelled');
+                    }
+                    console.log('Event rendered:', info.event);
+                },
+                eventClick: function (info) {
+                    showAppointmentModal(info.event);
+                }
+            });
+            calendar.render();
+
+            // Handle eye icon clicks for appointment cards
+            document.querySelectorAll('.view-details-btn').forEach(button => {
+                button.addEventListener('click', function () {
+                    const appt = {
+                        id: this.dataset.apptId,
+                        extendedProps: {
+                            patientName: this.dataset.patientName,
+                            healthConcern: this.dataset.healthConcern,
+                            symptoms: this.dataset.symptoms,
+                            status: this.dataset.status,
+                            note: this.dataset.note
+                        },
+                        start: new Date(this.dataset.startTime),
+                        end: new Date(this.dataset.endTime)
+                    };
+                    showAppointmentModal(appt);
+                });
+            });
+
+            // Function to show appointment details modal
+            function showAppointmentModal(appt) {
+                var token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+                if (!token) {
+                    console.error('Antiforgery token not found');
+                    alert('Error: Antiforgery token not found.');
+                    return;
+                }
+
+                var modal = document.createElement('div');
+                modal.className = 'modal fade';
+                modal.innerHTML = `
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title text-xl font-semibold">Appointment Details</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div id="messageContainer" class="alert alert-dismissible fade show d-none" role="alert">
+                                    <span id="messageText"></span>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                                <div class="space-y-4">
+                                    <p><strong class="text-gray-700">Patient:</strong> <span class="text-gray-900">${appt.extendedProps.patientName}</span></p>
+                                    <p><strong class="text-gray-700">Health Concern:</strong> <span class="text-gray-900">${appt.extendedProps.healthConcern}</span></p>
+                                    <p><strong class="text-gray-700">Symptoms:</strong> <span class="text-gray-900">${appt.extendedProps.symptoms || 'None'}</span></p>
+                                    <p><strong class="text-gray-700">Time:</strong> <span class="text-gray-900">${appt.start.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })} - ${appt.end.toLocaleString('en-US', { timeStyle: 'short' })}</span></p>
+                                    <p><strong class="text-gray-700">Status:</strong> <span class="text-gray-900" id="statusText">${appt.extendedProps.status}</span></p>
+                                    <p><strong class="text-gray-700">Note:</strong> <span class="text-gray-900" id="noteText">${appt.extendedProps.note || 'None'}</span></p>
+                                </div>
+                                <form id="addNoteForm" action="/Appointment/AddNote" method="post" class="mt-6">
+                                    <input type="hidden" name="appointmentId" value="${appt.id}" />
+                                    <input type="hidden" name="__RequestVerificationToken" value="${token}" />
+                                    <div class="mb-4">
+                                        <label class="form-label font-medium text-gray-700">Add Note</label>
+                                        <textarea name="content" class="form-control w-full border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" rows="4">${appt.extendedProps.note || ''}</textarea>
+                                    </div>
+                                    <button type="submit" class="btn bg-blue-600 text-white rounded-full px-6 py-2 hover:bg-blue-700 transition-transform transform hover:-translate-y-1" id="saveNoteButton">Save Note</button>
+                                </form>
+                                <form id="updateStatusForm" action="/Appointment/UpdateStatus" method="post" class="mt-4">
+                                    <input type="hidden" name="appointmentId" value="${appt.id}" />
+                                    <input type="hidden" name="__RequestVerificationToken" value="${token}" />
+                                    <div class="mb-4">
+                                        <label class="form-label font-medium text-gray-700">Status</label>
+                                        <select name="status" class="form-select w-full border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" id="statusSelect">
+                                            <option value="Pending" ${appt.extendedProps.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                                            <option value="Confirmed" ${appt.extendedProps.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                                            <option value="Completed" ${appt.extendedProps.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                                            <option value="Cancelled" ${appt.extendedProps.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+                                        </select>
+                                    </div>
+                                    <div id="cancelNoteDiv" class="mb-4" style="display: ${appt.extendedProps.status === 'Cancelled' ? 'block' : 'none'};">
+                                        <label class="form-label font-medium text-gray-700">Cancellation Note (required for cancellation)</label>
+                                        <textarea name="cancelNote" class="form-control w-full border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" rows="4" required>${appt.extendedProps.note || ''}</textarea>
+                                        <div class="invalid-feedback text-red-600">Please provide a cancellation note.</div>
+                                    </div>
+                                    <button type="submit" class="btn bg-blue-600 text-white rounded-full px-6 py-2 hover:bg-blue-700 transition-transform transform hover:-translate-y-1" id="updateStatusButton">Update Status</button>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn bg-gray-300 text-gray-700 rounded-full px-6 py-2 hover:bg-gray-400 transition-transform transform hover:-translate-y-1" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+                var bsModal = new bootstrap.Modal(modal, { backdrop: 'static' });
+                bsModal.show();
+
+                // Show/hide cancellation note field based on status selection
+                document.getElementById('statusSelect').addEventListener('change', function () {
+                    document.getElementById('cancelNoteDiv').style.display = this.value === 'Cancelled' ? 'block' : 'none';
+                });
+
+                // Handle Add Note form submission
+                document.getElementById('addNoteForm').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var form = this;
+                    var button = document.getElementById('saveNoteButton');
+                    var messageContainer = document.getElementById('messageContainer');
+                    var messageText = document.getElementById('messageText');
+                    button.disabled = true;
+
+                    fetch(form.action, {
+                        method: 'POST',
+                        body: new FormData(form),
+                        headers: {
+                            'Accept': 'application/json',
+                            'RequestVerificationToken': token
+                        }
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            return response.text().then(text => { throw new Error(`HTTP ${response.status}: ${text}`); });
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.success) {
+                            document.getElementById('noteText').textContent = data.note || 'None';
+                            messageContainer.classList.remove('d-none', 'alert-danger');
+                            messageContainer.classList.add('alert-success');
+                            messageText.textContent = 'Note saved successfully!';
+                            setTimeout(() => messageContainer.classList.add('d-none'), 3000);
+                            fetchAppointmentSections();
+                        } else {
+                            messageContainer.classList.remove('d-none', 'alert-success');
+                            messageContainer.classList.add('alert-danger');
+                            messageText.textContent = data.message || 'Failed to save note.';
+                        }
+                        button.disabled = false;
+                    })
+                    .catch(error => {
+                        console.error('Error saving note:', error);
+                        messageContainer.classList.remove('d-none', 'alert-success');
+                        messageContainer.classList.add('alert-danger');
+                        messageText.textContent = 'An error occurred while saving the note: ' + error.message;
+                        button.disabled = false;
+                    });
+                });
+
+                // Handle Update Status form submission
+                document.getElementById('updateStatusForm').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var form = this;
+                    var button = document.getElementById('updateStatusButton');
+                    var messageContainer = document.getElementById('messageContainer');
+                    var messageText = document.getElementById('messageText');
+                    button.disabled = true;
+
+                    if (document.getElementById('statusSelect').value === 'Cancelled' && !form.querySelector('textarea[name="cancelNote"]').value.trim()) {
+                        form.classList.add('was-validated');
+                        messageContainer.classList.remove('d-none', 'alert-success');
+                        messageContainer.classList.add('alert-danger');
+                        messageText.textContent = 'Please provide a cancellation note.';
+                        button.disabled = false;
+                        return;
+                    }
+
+                    fetch(form.action, {
+                        method: 'POST',
+                        body: new FormData(form),
+                        headers: {
+                            'Accept': 'application/json',
+                            'RequestVerificationToken': token
+                        }
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            return response.text().then(text => { throw new Error(`HTTP ${response.status}: ${text}`); });
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.success) {
+                            document.getElementById('statusText').textContent = data.status;
+                            document.getElementById('noteText').textContent = data.note || 'None';
+                            messageContainer.classList.remove('d-none', 'alert-danger');
+                            messageContainer.classList.add('alert-success');
+                            messageText.textContent = 'Status updated successfully!';
+                            calendar.refetchEvents();
+                            fetchAppointmentSections();
+                            setTimeout(() => messageContainer.classList.add('d-none'), 3000);
+                        } else {
+                            messageContainer.classList.remove('d-none', 'alert-success');
+                            messageContainer.classList.add('alert-danger');
+                            messageText.textContent = data.message || 'Failed to update status.';
+                        }
+                        button.disabled = false;
+                    })
+                    .catch(error => {
+                        console.error('Error updating status:', error);
+                        messageContainer.classList.remove('d-none', 'alert-success');
+                        messageContainer.classList.add('alert-danger');
+                        messageText.textContent = 'An error occurred while updating the status: ' + error.message;
+                        button.disabled = false;
+                    });
+                });
+
+                // Clean up modal on close
+                modal.addEventListener('hidden.bs.modal', function () {
+                    modal.remove();
+                });
+            }
+
+            const connection = new signalR.HubConnectionBuilder()
+                .withUrl('/appointmentHub')
+                .build();
+
+            connection.on('SlotLocked', () => {
+                console.log('SlotLocked received');
+                calendar.refetchEvents();
+                fetchAppointmentSections();
+            });
+            connection.on('SlotReleased', () => {
+                console.log('SlotReleased received');
+                calendar.refetchEvents();
+                fetchAppointmentSections();
+            });
+            connection.start().catch(err => console.error('SignalR connection error:', err));
+
+            // Function to dynamically refresh appointment sections
+            function fetchAppointmentSections() {
+                fetch('/Appointment/GetDoctorAppointments', {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch appointments');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Update Today's Appointments
+                    const todayContainer = document.querySelector('.grid > div:nth-child(1) .max-h-80');
+                    const todayAppointments = data.filter(a => new Date(a.start).toDateString() === new Date().toDateString());
+                    todayContainer.innerHTML = todayAppointments.length === 0
+                        ? '<p class="text-gray-500 italic">No appointments for today.</p>'
+                        : `<ul class="space-y-3">${todayAppointments.map(a => `
+                            <li class="bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition-shadow shadow-sm flex justify-between items-center">
+                                <div>
+                                    <span class="font-medium">${a.extendedProps.patientName}</span> - ${new Date(a.start).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} (${a.extendedProps.status})
+                                    <p class="text-sm text-gray-600">${a.extendedProps.healthConcern}</p>
+                                </div>
+                                <button class="view-details-btn text-blue-600 hover:text-blue-800" data-appt-id="${a.id}" data-patient-name="${a.extendedProps.patientName}" data-health-concern="${a.extendedProps.healthConcern}" data-symptoms="${a.extendedProps.symptoms || 'None'}" data-start-time="${new Date(a.start).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}" data-end-time="${new Date(a.end).toLocaleString('en-US', { timeStyle: 'short' })}" data-status="${a.extendedProps.status}" data-note="${a.extendedProps.note || 'None'}">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                </button>
+                            </li>`).join('')}</ul>`;
+
+                    // Update Upcoming Appointments
+                    const upcomingContainer = document.querySelector('.grid > div:nth-child(2) .max-h-80');
+                    const upcomingAppointments = data.filter(a => new Date(a.start) > new Date() && a.extendedProps.status !== 'Cancelled');
+                    upcomingContainer.innerHTML = upcomingAppointments.length === 0
+                        ? '<p class="text-gray-500 italic">No upcoming appointments.</p>'
+                        : `<ul class="space-y-3">${upcomingAppointments.map(a => `
+                            <li class="bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition-shadow shadow-sm flex justify-between items-center">
+                                <div>
+                                    <span class="font-medium">${a.extendedProps.patientName}</span> - ${new Date(a.start).toLocaleString('en-US', { month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' })} (${a.extendedProps.status})
+                                    <p class="text-sm text-gray-600">${a.extendedProps.healthConcern}</p>
+                                </div>
+                                <button class="view-details-btn text-blue-600 hover:text-blue-800" data-appt-id="${a.id}" data-patient-name="${a.extendedProps.patientName}" data-health-concern="${a.extendedProps.healthConcern}" data-symptoms="${a.extendedProps.symptoms || 'None'}" data-start-time="${new Date(a.start).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}" data-end-time="${new Date(a.end).toLocaleString('en-US', { timeStyle: 'short' })}" data-status="${a.extendedProps.status}" data-note="${a.extendedProps.note || 'None'}">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                </button>
+                            </li>`).join('')}</ul>`;
+
+                    // Update Cancelled Appointments
+                    const cancelledContainer = document.querySelector('.grid > div:nth-child(3) .max-h-80');
+                    const cancelledAppointments = data.filter(a => a.extendedProps.status === 'Cancelled');
+                    cancelledContainer.innerHTML = cancelledAppointments.length === 0
+                        ? '<p class="text-gray-500 italic">No cancelled appointments.</p>'
+                        : `<ul class="space-y-3">${cancelledAppointments.map(a => `
+                            <li class="bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition-shadow shadow-sm flex justify-between items-center">
+                                <div>
+                                    <span class="font-medium">${a.extendedProps.patientName}</span> - ${new Date(a.start).toLocaleString('en-US', { month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' })}
+                                    <p class="text-sm text-gray-600">Note: ${a.extendedProps.note || 'None'}</p>
+                                </div>
+                                <button class="view-details-btn text-blue-600 hover:text-blue-800" data-appt-id="${a.id}" data-patient-name="${a.extendedProps.patientName}" data-health-concern="${a.extendedProps.healthConcern}" data-symptoms="${a.extendedProps.symptoms || 'None'}" data-start-time="${new Date(a.start).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}" data-end-time="${new Date(a.end).toLocaleString('en-US', { timeStyle: 'short' })}" data-status="${a.extendedProps.status}" data-note="${a.extendedProps.note || 'None'}">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                </button>
+                            </li>`).join('')}</ul>`;
+
+                    // Reattach event listeners to new buttons
+                    document.querySelectorAll('.view-details-btn').forEach(button => {
+                        button.addEventListener('click', function () {
+                            const appt = {
+                                id: this.dataset.apptId,
+                                extendedProps: {
+                                    patientName: this.dataset.patientName,
+                                    healthConcern: this.dataset.healthConcern,
+                                    symptoms: this.dataset.symptoms,
+                                    status: this.dataset.status,
+                                    note: this.dataset.note
+                                },
+                                start: new Date(this.dataset.startTime),
+                                end: new Date(this.dataset.endTime)
+                            };
+                            showAppointmentModal(appt);
+                        });
+                    });
+                })
+                .catch(error => {
+                    console.error('Error fetching appointment sections:', error);
+                });
+            }
+
+            // Handle TempData messages for toasts
+        @if (TempData["SuccessMessage"] != null)
+        {
+            @:showToast('success', '@TempData["SuccessMessage"]');
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            @:showToast('error', '@TempData["ErrorMessage"]');
+        }
+
+            function showToast(type, message) {
+                var toast = document.createElement('div');
+                toast.className = `toast fixed bottom-4 right-4 z-50 bg-${type === 'success' ? 'green' : 'red'}-500 text-white p-4 rounded-lg shadow-lg max-w-xs`;
+                toast.setAttribute('aria-live', 'polite');
+                toast.setAttribute('aria-atomic', 'true');
+                toast.innerHTML = `
+                    <div class="flex items-center">
+                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${type === 'success' ? 'M5 13l4 4L19 7' : 'M6 18L18 6M6 6l12 12'}"></path>
+                        </svg>
+                        <span>${message}</span>
+                    </div>
+                `;
+                document.body.appendChild(toast);
+                setTimeout(() => {
+                    toast.remove();
+                }, 3000);
+            }
+        });
+    </script>
+}

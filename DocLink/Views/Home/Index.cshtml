@@ -1,0 +1,885 @@
+﻿@model dynamic
+@using DocLink.ViewModels
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Hero Section -->
+<section id="hero" class="hero-section light-background">
+    <img src="~/images/hero-bg.jpg" alt="DocLink Hero">
+
+    <div class="container-fluid position-relative">
+        <div class="hero-welcome position-relative text-center">
+            <h2>WELCOME TO DOCLINK</h2>
+            <p>We are a dedicated team providing seamless medical appointment booking with compassionate care.</p>
+        </div>
+
+        <div class="hero-content row gy-4">
+            <div class="col-lg-4 d-flex align-items-stretch">
+                <div class="hero-why-box">
+                    <h3>Why Choose DocLink?</h3>
+                    <p>
+                        At DocLink, we prioritize your health by offering personalized medical care, seamless appointment scheduling, and a commitment to your overall well-being. Our expert team ensures every visit is tailored to your needs, making healthcare accessible and stress-free.
+                    </p>
+                    <div class="text-center">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <a href="@Url.Action("BookAppointment", "Home")" class="hero-more-btn"><span>Book Appointment</span> <i class="bi bi-chevron-right"></i></a>
+                        }
+                        else
+                        {
+                            <a href="@Url.Action("Login", "Account")" class="hero-more-btn"><span>Login to Book</span> <i class="bi bi-chevron-right"></i></a>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8 d-flex align-items-stretch">
+                <div class="d-flex flex-column justify-content-center">
+                    <div class="row gy-4">
+                        <div class="col-xl-4 d-flex align-items-stretch">
+                            <div class="hero-icon-box">
+                                <i class="bi bi-clipboard-data"></i>
+                                <h4>Personalized Care</h4>
+                                <p>We tailor our medical services to your unique needs, ensuring effective and compassionate treatment plans.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-4 d-flex align-items-stretch">
+                            <div class="hero-icon-box">
+                                <i class="bi bi-calendar-check"></i>
+                                <h4>Effortless Scheduling</h4>
+                                <p>Book, reschedule, or manage appointments online with ease and flexibility through our intuitive platform.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-4 d-flex align-items-stretch">
+                            <div class="hero-icon-box">
+                                <i class="bi bi-heart"></i>
+                                <h4>Holistic Wellness</h4>
+                                <p>We focus on your overall health, promoting a balanced and healthy lifestyle beyond just treating symptoms.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Feature Cards Section -->
+<section class="container-fluid my-5 py-4 feature">
+    <div class="container section-title">
+        <h2>Our Key Features</h2>
+        <p>Discover what sets DocLink apart in delivering exceptional healthcare.</p>
+    </div>
+    <div class="row text-center">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
+                <div class="card-body">
+                    <i class="fas fa-stethoscope fa-3x" style="color: var(--accent-color);"></i>
+                    <h5 class="card-title fw-bold">Personalized Care</h5>
+                    <p class="card-text">
+                        We believe in a tailored approach, understanding your unique needs to provide the most effective treatment plan.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
+                <div class="card-body">
+                    <i class="fas fa-calendar-check fa-3x" style="color: var(--accent-color);"></i>
+                    <h5 class="card-title fw-bold">Effortless Scheduling</h5>
+                    <p class="card-text">
+                        Book, reschedule, or manage your appointments online with unparalleled ease and flexibility.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
+                <div class="card-body">
+                    <i class="fas fa-hand-holding-heart fa-3x" style="color: var(--accent-color);"></i>
+                    <h5 class="card-title fw-bold">Holistic Wellness</h5>
+                    <p class="card-text">
+                        Beyond treating symptoms, we focus on your overall well-being, promoting a healthier and happier life.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Us Section -->
+<section id="about" class="about section">
+    <div class="container section-title">
+        <h2>Your Journey to Wellness Starts Here</h2>
+        <p>At DocLink, we are your dedicated partners in achieving optimal health.</p>
+    </div>
+    <div class="container">
+        <div class="row gy-4 gx-5">
+            <div class="col-lg-6 position-relative align-self-start">
+                <img src="~/images/about.jpg" class="img-fluid" alt="About DocLink" />
+                <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="glightbox pulsating-play-btn"></a>
+            </div>
+            <div class="col-lg-6 content">
+                <p>
+                    At DocLink, we are more than just healthcare providers; we are your dedicated partners in achieving optimal health. Our commitment is to offer compassionate, comprehensive, and accessible medical care to every individual and family we serve.
+                </p>
+                <ul>
+                    <li>
+                        <i class="fas fa-stethoscope"></i>
+                        <div>
+                            <h5>Personalized Medical Care</h5>
+                            <p>Our team crafts tailored treatment plans to meet your unique health needs, ensuring effective and compassionate care.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="bi bi-calendar-check"></i>
+                        <div>
+                            <h5>Seamless Appointment Booking</h5>
+                            <p>Effortlessly book, reschedule, or manage your appointments through our user-friendly online platform.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-heart"></i>
+                        <div>
+                            <h5>Holistic Health Approach</h5>
+                            <p>We focus on your overall well-being, promoting a balanced and healthy lifestyle beyond just treating symptoms.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Highlight Section -->
+<section id="services" class="services section my-5 py-4">
+    <div class="container section-title">
+        <h2>Our Core Services</h2>
+        <p>Discover our comprehensive medical services, delivered with expertise and compassion to support your health journey.</p>
+    </div>
+
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="service-item position-relative">
+                    <div class="icon">
+                        <i class="fas fa-notes-medical"></i>
+                    </div>
+                    <a asp-controller="Home" asp-action="Services" class="stretched-link">
+                        <h3>General Practice & Family Care</h3>
+                    </a>
+                    <p>From routine check-ups to managing chronic conditions, our general practitioners provide holistic care for the entire family.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="service-item position-relative">
+                    <div class="icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <a asp-controller="Home" asp-action="Services" class="stretched-link">
+                        <h3>Advanced Cardiology</h3>
+                    </a>
+                    <p>Our cardiology specialists offer comprehensive heart health assessments and personalized treatment plans.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="service-item position-relative">
+                    <div class="icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <a asp-controller="Home" asp-action="Services" class="stretched-link">
+                        <h3>Compassionate Pediatrics</h3>
+                    </a>
+                    <p>We provide nurturing and expert medical care for infants, children, and adolescents through every stage of childhood.</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-5">
+            <a asp-controller="Home" asp-action="Services" class="btn btn-outline" style="color: var(--accent-color); border-color: var(--accent-color);">
+                View All Services <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Departments Section -->
+<section id="departments" class="departments section my-5 py-4">
+    <div class="container section-title">
+        <h2>Our Departments</h2>
+        <p>Explore our specialized departments, each dedicated to providing expert care tailored to your health needs.</p>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3">
+                <ul class="nav nav-tabs flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active show" data-bs-toggle="tab" href="#departments-tab-1">General Practice</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#departments-tab-2">Cardiology</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#departments-tab-3">Neurology</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#departments-tab-4">Pulmonology</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#departments-tab-5">Orthopedic Surgery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#departments-tab-6">Pediatrics</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#departments-tab-7">Dermatology</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#departments-tab-8">Gastroenterology</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#departments-tab-9">Gynaecology</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-lg-9 mt-4 mt-lg-0">
+                <div class="tab-content">
+                    <div class="tab-pane active show" id="departments-tab-1">
+                        <div class="row">
+                            <div class="col-lg-8 details order-2 order-lg-1">
+                                <h3>General Practice</h3>
+                                <p class="fst-italic">Comprehensive care for all ages, focusing on prevention and treatment.</p>
+                                <p>Our General Practice department provides holistic healthcare, addressing routine check-ups, chronic condition management, and preventive care to ensure your overall well-being.</p>
+                            </div>
+                            <div class="col-lg-4 text-center order-1 order-lg-2">
+                                <img src="~/images/departments/general-practice.jpg" alt="General Practice" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="departments-tab-2">
+                        <div class="row">
+                            <div class="col-lg-8 details order-2 order-lg-1">
+                                <h3>Cardiology</h3>
+                                <p class="fst-italic">Expert heart care for a healthier you.</p>
+                                <p>Our Cardiology department offers advanced diagnostics and personalized treatment plans to manage heart conditions, ensuring optimal cardiovascular health.</p>
+                            </div>
+                            <div class="col-lg-4 text-center order-1 order-lg-2">
+                                <img src="~/images/departments/cardiology.jpg" alt="Cardiology" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="departments-tab-3">
+                        <div class="row">
+                            <div class="col-lg-8 details order-2 order-lg-1">
+                                <h3>Neurology</h3>
+                                <p class="fst-italic">Specialized care for neurological disorders.</p>
+                                <p>Our Neurology department provides expert diagnosis and treatment for conditions affecting the brain, spine, and nervous system, promoting neurological health.</p>
+                            </div>
+                            <div class="col-lg-4 text-center order-1 order-lg-2">
+                                <img src="~/images/departments/neurology.jpg" alt="Neurology" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="departments-tab-4">
+                        <div class="row">
+                            <div class="col-lg-8 details order-2 order-lg-1">
+                                <h3>Pulmonology</h3>
+                                <p class="fst-italic">Breathe easier with our lung care expertise.</p>
+                                <p>Our Pulmonology department specializes in diagnosing and treating respiratory conditions, ensuring optimal lung health and breathing ease.</p>
+                            </div>
+                            <div class="col-lg-4 text-center order-1 order-lg-2">
+                                <img src="~/images/departments/pulmonology.jpg" alt="Pulmonology" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="departments-tab-5">
+                        <div class="row">
+                            <div class="col-lg-8 details order-2 order-lg-1">
+                                <h3>Orthopedic Surgery</h3>
+                                <p class="fst-italic">Restoring mobility through expert surgical care.</p>
+                                <p>Our Orthopedic Surgery department offers advanced surgical and non-surgical treatments for musculoskeletal issues, helping you regain mobility and strength.</p>
+                            </div>
+                            <div class="col-lg-4 text-center order-1 order-lg-2">
+                                <img src="~/images/departments/orthopedic-surgery.jpg" alt="Orthopedic Surgery" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="departments-tab-6">
+                        <div class="row">
+                            <div class="col-lg-8 details order-2 order-lg-1">
+                                <h3>Pediatrics</h3>
+                                <p class="fst-italic">Compassionate care for your little ones.</p>
+                                <p>Our Pediatrics department provides nurturing and expert medical care for infants, children, and adolescents, supporting their growth and development.</p>
+                            </div>
+                            <div class="col-lg-4 text-center order-1 order-lg-2">
+                                <img src="~/images/departments/pediatrics.jpg" alt="Pediatrics" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="departments-tab-7">
+                        <div class="row">
+                            <div class="col-lg-8 details order-2 order-lg-1">
+                                <h3>Dermatology</h3>
+                                <p class="fst-italic">Healthy skin, confident you.</p>
+                                <p>Our Dermatology department offers comprehensive care for skin, hair, and nail conditions, promoting healthy and radiant skin.</p>
+                            </div>
+                            <div class="col-lg-4 text-center order-1 order-lg-2">
+                                <img src="~/images/departments/dermatology.jpg" alt="Dermatology" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="departments-tab-8">
+                        <div class="row">
+                            <div class="col-lg-8 details order-2 order-lg-1">
+                                <h3>Gastroenterology</h3>
+                                <p class="fst-italic">Expert care for your digestive health.</p>
+                                <p>Our Gastroenterology department specializes in diagnosing and treating digestive system disorders, ensuring optimal gut health.</p>
+                            </div>
+                            <div class="col-lg-4 text-center order-1 order-lg-2">
+                                <img src="~/images/departments/gastroenterology.jpg" alt="Gastroenterology" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="departments-tab-9">
+                        <div class="row">
+                            <div class="col-lg-8 details order-2 order-lg-1">
+                                <h3>Gynaecology</h3>
+                                <p class="fst-italic">Dedicated care for women's health.</p>
+                                <p>Our Gynaecology department provides comprehensive care for women's reproductive health, from routine exams to specialized treatments.</p>
+                            </div>
+                            <div class="col-lg-4 text-center order-1 order-lg-2">
+                                <img src="~/images/departments/gynaecology.jpg" alt="Gynaecology" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section id="faq" class="faq section my-5 py-4">
+    <div class="container section-title">
+        <h2>Frequently Asked Questions</h2>
+        <p>Get answers to common questions about our services and booking process.</p>
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="faq-container">
+                    <div class="faq-item faq-active">
+                        <h3>How do I book an appointment with DocLink?</h3>
+                        <div class="faq-content">
+                            <p>You can book an appointment through our user-friendly online platform. Simply log in, select your preferred doctor or department, choose a convenient time slot, and confirm your booking. You'll receive a confirmation email with all the details.</p>
+                        </div>
+                        <i class="faq-toggle bi bi-chevron-right"></i>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Can I reschedule or cancel my appointment?</h3>
+                        <div class="faq-content">
+                            <p>Yes, you can reschedule or cancel your appointment directly on our platform. Log in to your account, go to your appointment dashboard, and select the option to modify or cancel your booking. Please note our cancellation policy for any applicable fees.</p>
+                        </div>
+                        <i class="faq-toggle bi bi-chevron-right"></i>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Do you offer telehealth services?</h3>
+                        <div class="faq-content">
+                            <p>Yes, DocLink offers telehealth consultations for many specialties. When booking, select the telehealth option, and you'll receive a secure link for your virtual appointment with one of our expert doctors.</p>
+                        </div>
+                        <i class="faq-toggle bi bi-chevron-right"></i>
+                    </div>
+                    <div class="faq-item">
+                        <h3>What insurance plans do you accept?</h3>
+                        <div class="faq-content">
+                            <p>We accept a wide range of insurance plans. Please check our Insurance page for a full list or contact our support team to verify if your plan is covered before booking your appointment.</p>
+                        </div>
+                        <i class="faq-toggle bi bi-chevron-right"></i>
+                    </div>
+                    <div class="faq-item">
+                        <h3>How do I prepare for my first visit?</h3>
+                        <div class="faq-content">
+                            <p>For your first visit, please bring a valid ID, your insurance card (if applicable), and any relevant medical records. You can also complete our online patient intake form in advance to streamline your visit.</p>
+                        </div>
+                        <i class="faq-toggle bi bi-chevron-right"></i>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Are your doctors board-certified?</h3>
+                        <div class="faq-content">
+                            <p>All our doctors are board-certified and highly experienced in their respective fields. You can view their credentials and specialties on our Doctors page to learn more about their expertise.</p>
+                        </div>
+                        <i class="faq-toggle bi bi-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section id="testimonials" class="testimonials section my-5 py-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5 info">
+                <h3>Patient Testimonials</h3>
+                <p>Hear from our patients about their experiences with DocLink's compassionate care and seamless services.</p>
+            </div>
+            <div class="col-lg-7">
+                <div id="testimonialsCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <div class="testimonial-item">
+                                <div class="d-flex">
+                                    <img src="~/images/testimonials/testimonials-1.jpg" class="testimonial-img flex-shrink-0" alt="John Smith">
+                                    <div>
+                                        <h3>John Smith</h3>
+                                        <h4>Patient</h4>
+                                        <div class="stars">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p>
+                                    <i class="bi bi-quote quote-icon-left"></i>
+                                    <span>DocLink made booking my appointments so easy, and the care I received was exceptional. The doctors truly listen and provide personalized treatment plans.</span>
+                                    <i class="bi bi-quote quote-icon-right"></i>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="testimonial-item">
+                                <div class="d-flex">
+                                    <img src="~/images/testimonials/testimonials-2.jpg" class="testimonial-img flex-shrink-0" alt="Emily Johnson">
+                                    <div>
+                                        <h3>Emily Johnson</h3>
+                                        <h4>Patient</h4>
+                                        <div class="stars">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p>
+                                    <i class="bi bi-quote quote-icon-left"></i>
+                                    <span>The telehealth service was a game-changer for me. I could consult with a specialist from the comfort of my home, and the process was seamless!</span>
+                                    <i class="bi bi-quote quote-icon-right"></i>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="testimonial-item">
+                                <div class="d-flex">
+                                    <img src="~/images/testimonials/testimonials-3.jpg" class="testimonial-img flex-shrink-0" alt="Michael Brown">
+                                    <div>
+                                        <h3>Michael Brown</h3>
+                                        <h4>Patient</h4>
+                                        <div class="stars">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p>
+                                    <i class="bi bi-quote quote-icon-left"></i>
+                                    <span>The pediatric care at DocLink is outstanding. My kids felt comfortable, and the doctors were so kind and thorough.</span>
+                                    <i class="bi bi-quote quote-icon-right"></i>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="testimonial-item">
+                                <div class="d-flex">
+                                    <img src="~/images/testimonials/testimonials-4.jpg" class="testimonial-img flex-shrink-0" alt="Sarah Davis">
+                                    <div>
+                                        <h3>Sarah Davis</h3>
+                                        <h4>Patient</h4>
+                                        <div class="stars">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p>
+                                    <i class="bi bi-quote quote-icon-left"></i>
+                                    <span>I was impressed by how quickly I could get an appointment with a cardiologist. The team was professional and made me feel cared for.</span>
+                                    <i class="bi bi-quote quote-icon-right"></i>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="testimonial-item">
+                                <div class="d-flex">
+                                    <img src="~/images/testimonials/testimonials-5.jpg" class="testimonial-img flex-shrink-0" alt="David Wilson">
+                                    <div>
+                                        <h3>David Wilson</h3>
+                                        <h4>Patient</h4>
+                                        <div class="stars">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p>
+                                    <i class="bi bi-quote quote-icon-left"></i>
+                                    <span>DocLink's platform is so user-friendly, and their focus on holistic care really sets them apart. I highly recommend their services!</span>
+                                    <i class="bi bi-quote quote-icon-right"></i>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#testimonialsCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#testimonialsCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#testimonialsCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                        <button type="button" data-bs-target="#testimonialsCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                        <button type="button" data-bs-target="#testimonialsCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#testimonialsCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#testimonialsCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery" class="gallery section my-5 py-4">
+    <div class="container section-title">
+        <h2>Gallery</h2>
+        <p>Explore moments from our healthcare journey, showcasing our commitment to compassionate care.</p>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row g-0">
+            <div class="col-lg-3 col-md-4">
+                <div class="gallery-item">
+                    <a href="~/images/gallery/gallery-1.jpg" class="glightbox" data-gallery="images-gallery">
+                        <img src="~/images/gallery/gallery-1.jpg" alt="DocLink Care Moment 1" class="img-fluid">
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4">
+                <div class="gallery-item">
+                    <a href="~/images/gallery/gallery-2.jpg" class="glightbox" data-gallery="images-gallery">
+                        <img src="~/images/gallery/gallery-2.jpg" alt="DocLink Care Moment 2" class="img-fluid">
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4">
+                <div class="gallery-item">
+                    <a href="~/images/gallery/gallery-3.jpg" class="glightbox" data-gallery="images-gallery">
+                        <img src="~/images/gallery/gallery-3.jpg" alt="DocLink Care Moment 3" class="img-fluid">
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4">
+                <div class="gallery-item">
+                    <a href="~/images/gallery/gallery-4.jpg" class="glightbox" data-gallery="images-gallery">
+                        <img src="~/images/gallery/gallery-4.jpg" alt="DocLink Care Moment 4" class="img-fluid">
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4">
+                <div class="gallery-item">
+                    <a href="~/images/gallery/gallery-5.jpg" class="glightbox" data-gallery="images-gallery">
+                        <img src="~/images/gallery/gallery-5.jpg" alt="DocLink Care Moment 5" class="img-fluid">
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4">
+                <div class="gallery-item">
+                    <a href="~/images/gallery/gallery-6.jpg" class="glightbox" data-gallery="images-gallery">
+                        <img src="~/images/gallery/gallery-6.jpg" alt="DocLink Care Moment 6" class="img-fluid">
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4">
+                <div class="gallery-item">
+                    <a href="~/images/gallery/gallery-7.jpg" class="glightbox" data-gallery="images-gallery">
+                        <img src="~/images/gallery/gallery-7.jpg" alt="DocLink Care Moment 7" class="img-fluid">
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4">
+                <div class="gallery-item">
+                    <a href="~/images/gallery/gallery-8.jpg" class="glightbox" data-gallery="images-gallery">
+                        <img src="~/images/gallery/gallery-8.jpg" alt="DocLink Care Moment 8" class="img-fluid">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Doctors Highlight Section -->
+<section id="doctors" class="doctors section my-5 py-4 bg-light rounded-4 shadow-sm">
+    <div class="container section-title">
+        <h2>Meet Our Caring Experts</h2>
+        <p>Our team of dedicated professionals is here to provide exceptional care.</p>
+    </div>
+    <div class="container">
+        <div class="row row-cols-1 row-cols-md-2 g-4 justify-content-center">
+            @if (ViewBag.Doctors != null && ((List<DoctorViewModel>)ViewBag.Doctors).Any())
+            {
+                @foreach (var doctor in (List<DoctorViewModel>)ViewBag.Doctors)
+                {
+                    <div class="col">
+                        <div class="card h-100 shadow rounded-4 text-center">
+                            <div class="image-container">
+                                <img src="@doctor.ProfileImageUrl" class="card-img-top rounded-top-4" alt="@doctor.FullName" />
+                            </div>
+                            <div class="card-body p-4">
+                                <h5 class="card-title fw-bold">@doctor.FullName</h5>
+                                <p class="card-text fw-semibold" style="color: var(--accent-color);">@doctor.Speciality</p>
+                                <p class="card-text" style="color: var(--default-color);">@doctor.ProfessionalSummary</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-center" style="color: var(--default-color);">No doctors found.</p>
+            }
+        </div>
+        <div class="text-center mt-5">
+            <a asp-controller="Home" asp-action="Doctors" class="btn btn-outline" style="color: var(--accent-color); border-color: var(--accent-color);">
+                Meet All Our Doctors <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section id="cta" class="cta section my-5 py-4 text-center">
+    <div class="container section-title">
+        <h2>Ready to Prioritize Your Health?</h2>
+        <p>Experience the difference of compassionate, expert care. We're here to support your well-being.</p>
+    </div>
+    <div class="container">
+        @if (User.Identity.IsAuthenticated)
+        {
+            <a asp-controller="Home" asp-action="BookAppointment" class="btn btn-primary btn-lg rounded-pill px-5 shadow-lg" style="background-color: var(--accent-color); border-color: var(--accent-color); color: var(--contrast-color);">
+                Book Your Appointment Now
+            </a>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg rounded-pill px-5 shadow-lg" style="background-color: var(--accent-color); border-color: var(--accent-color); color: var(--contrast-color);">
+                Login to Book Appointment
+            </a>
+        }
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact section my-5 py-4">
+    <div class="container section-title">
+        <h2>Contact</h2>
+        <p>Reach out to us for any inquiries or to book an appointment.</p>
+    </div>
+
+    <div class="mb-5">
+        <iframe style="border:0; width: 100%; height: 270px;" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2888.3548446772557!2d-79.66466468450247!3d43.62525577912179!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b3b3f7c7b1b1b%3A0x5c8e7f1a2b3c4d5e!2s100%20City%20Centre%20Dr%2C%20Mississauga%2C%20ON%20L5B%202C9%2C%20Canada!5e0!3m2!1sen!2sca!4v1696961268712!5m2!1sen!2sca" frameborder="0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-4">
+                <div class="info-item d-flex">
+                    <i class="bi bi-geo-alt flex-shrink-0"></i>
+                    <div>
+                        <h3>Location</h3>
+                        <p>100 City Centre Dr, Mississauga, ON L5B 2C9, Canada</p>
+                    </div>
+                </div>
+                <div class="info-item d-flex">
+                    <i class="bi bi-telephone flex-shrink-0"></i>
+                    <div>
+                        <h3>Call Us</h3>
+                        <p>+1 905-896-5548</p>
+                    </div>
+                </div>
+                <div class="info-item d-flex">
+                    <i class="bi bi-envelope flex-shrink-0"></i>
+                    <div>
+                        <h3>Email Us</h3>
+                        <p>contact@doclink.ca</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <form action="@Url.Action("Contact", "Home")" method="post" class="contact-form">
+                    <div class="row gy-4">
+                        <div class="col-md-6">
+                            <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="email" class="form-control" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="col-md-12">
+                            <input type="text" class="form-control" name="subject" placeholder="Subject" required>
+                        </div>
+                        <div class="col-md-12">
+                            <textarea class="form-control" name="message" rows="6" placeholder="Message" required></textarea>
+                        </div>
+                        <div class="col-md-12 text-center">
+                            <div class="loading" style="display: none;">Loading</div>
+                            <div class="error-message" style="display: none;"></div>
+                            <div class="sent-message" style="display: none;">Your message has been sent. Thank you!</div>
+                            <button type="submit">Send Message</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        console.log("Scripts section loaded");
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log("DOMContentLoaded event fired");
+            try {
+                // Initialize Bootstrap Carousel
+                const carousel = document.querySelector('#testimonialsCarousel');
+                if (carousel) {
+                    new bootstrap.Carousel(carousel, {
+                        ride: 'carousel',
+                        interval: 5000,
+                        pause: 'hover'
+                    });
+                    console.log("Bootstrap Carousel initialized");
+                } else {
+                    console.error("Carousel element not found");
+                }
+
+                // Custom tab switching to prevent scrolling in Departments section
+                const tabs = document.querySelectorAll('.departments .nav-tabs .nav-link');
+                if (tabs.length > 0) {
+                    console.log("Tabs found:", tabs.length);
+                    tabs.forEach(tab => {
+                        tab.addEventListener('click', function (event) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                            console.log("Tab clicked:", this.getAttribute('href'));
+
+                            // Remove active classes from all tabs and panes
+                            tabs.forEach(t => t.classList.remove('active'));
+                            document.querySelectorAll('.departments .tab-pane').forEach(pane => {
+                                pane.classList.remove('active', 'show');
+                            });
+
+                            // Add active class to clicked tab
+                            this.classList.add('active');
+
+                            // Show corresponding tab pane
+                            const tabId = this.getAttribute('href');
+                            const tabPane = document.querySelector(tabId);
+                            if (tabPane) {
+                                tabPane.classList.add('active', 'show');
+                                console.log("Tab pane shown:", tabId);
+                            } else {
+                                console.error("Tab pane not found for ID:", tabId);
+                            }
+
+                            // Ensure page stays at the top of the section
+                            const section = document.querySelector('#departments');
+                            if (section) {
+                                window.scrollTo({
+                                    top: section.offsetTop,
+                                    behavior: 'instant'
+                                });
+                                console.log("Scrolled to section top");
+                            }
+                        });
+                    });
+                } else {
+                    console.error("No tabs found in .departments .nav-tabs");
+                }
+
+                // FAQ toggle functionality
+                const faqItems = document.querySelectorAll('.faq .faq-item');
+                if (faqItems.length > 0) {
+                    console.log("FAQ items found:", faqItems.length);
+                    faqItems.forEach(item => {
+                        const header = item.querySelector('h3');
+                        const toggle = item.querySelector('.faq-toggle');
+
+                        // Toggle function to handle both header and toggle clicks
+                        const toggleFaq = () => {
+                            const isActive = item.classList.contains('faq-active');
+                            faqItems.forEach(i => {
+                                i.classList.remove('faq-active');
+                                i.querySelector('.faq-toggle').style.transform = 'rotate(0deg)';
+                            });
+                            if (!isActive) {
+                                item.classList.add('faq-active');
+                                toggle.style.transform = 'rotate(90deg)';
+                            }
+                            console.log("FAQ item toggled:", header.textContent);
+                        };
+
+                        // Add click event listeners to both header and toggle
+                        header.addEventListener('click', toggleFaq);
+                        toggle.addEventListener('click', toggleFaq);
+                    });
+                } else {
+                    console.error("No FAQ items found in .faq .faq-container");
+                }
+            } catch (error) {
+                console.error("Error in script execution:", error);
+            }
+        });
+    </script>
+    <style>
+        .image-container {
+            position: relative;
+            width: 100%;
+            padding-top: 75%;
+            overflow: hidden;
+        }
+
+            .image-container img {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                border: 2px solid #e9ecef;
+                border-radius: 8px 8px 0 0;
+            }
+
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            background: linear-gradient(180deg, var(--surface-color), color-mix(in srgb, var(--surface-color), transparent 10%));
+        }
+
+            .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+            }
+
+        section {
+            background: color-mix(in srgb, var(--surface-color), transparent 10%);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h2, .lead {
+            font-family: var(--heading-font);
+        }
+    </style>
+}

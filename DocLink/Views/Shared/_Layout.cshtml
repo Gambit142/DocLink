@@ -1,0 +1,190 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<DocLink.Models.User> SignInManager
+@inject UserManager<DocLink.Models.User> UserManager
+
+@{
+    var currentPath = Context.Request.Path.Value?.ToLower();
+    bool hideNavAndFooter = currentPath.StartsWith("/account/");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - DocLink</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Poppins:wght@400;500;700&family=Raleway:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/home-sections.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/DocLink.styles.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="d-flex flex-column min-vh-100">
+    @if (!hideNavAndFooter)
+    {
+        <header id="header" class="header sticky-top">
+            <div class="topbar d-flex align-items-center">
+                <div class="container-fluid d-flex justify-content-center justify-content-md-between">
+                    <div class="contact-info d-flex align-items-center">
+                        <i class="bi bi-envelope d-flex align-items-center"><a href="mailto:contact@doclink.com">contact@doclink.com</a></i>
+                        <i class="bi bi-phone d-flex align-items-center ms-4"><span>+1 604 555 1234</span></i>
+                    </div>
+                    <div class="social-links d-none d-md-flex align-items-center">
+                        <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="branding d-flex align-items-center">
+                <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+                    <a class="logo d-flex align-items-center me-auto" asp-controller="Home" asp-action="Index">
+                        <img src="~/images/DocLink-Logo.jpeg" alt="DocLink Logo" class="logo-img" style="height: 70px; width: auto;" />
+                        <span class="sitename" style="font-size: 1rem;">DocLink</span>
+                    </a>
+
+                    <nav id="navmenu" class="navmenu">
+                        <ul>
+                            <li><a class="nav-link" asp-controller="Home" asp-action="Index">Home</a></li>
+                            <li><a class="nav-link" asp-controller="Home" asp-action="Services">Services</a></li>
+                            <li><a class="nav-link" asp-controller="Home" asp-action="Doctors">Our Doctors</a></li>
+                            <li><a class="nav-link" asp-controller="Home" asp-action="Missions">Our Mission</a></li>
+                            @if (SignInManager.IsSignedIn(User))
+                            {
+                                <li>
+                                    @if (User.IsInRole("Patient"))
+                                    {
+                                        <a class="nav-link" asp-controller="Appointment" asp-action="PatientDashboard">My Dashboard</a>
+                                    }
+                                    else if (User.IsInRole("Doctor"))
+                                    {
+                                        <a class="nav-link" asp-controller="Appointment" asp-action="DoctorDashboard">Doctor Dashboard</a>
+                                    }
+                                </li>
+                            }
+                        </ul>
+                        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+                    </nav>
+
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        @if (User.IsInRole("Patient"))
+                        {
+                            <a class="cta-btn d-none d-sm-block" asp-controller="Appointment" asp-action="BookAppointment">
+                                <i class="fas fa-calendar-check me-2"></i> Book Appointment
+                            </a>
+                        }
+                        else if (User.IsInRole("Doctor"))
+                        {
+                            <a class="cta-btn d-none d-sm-block" asp-controller="Appointment" asp-action="Schedule">
+                                <i class="fas fa-calendar-alt me-2"></i> Manage Schedule
+                            </a>
+                        }
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                            <button type="submit" class="cta-btn d-none d-sm-block" style="border-color: transparent;">
+                                <i class="fas fa-sign-out-alt me-2"></i> Logout
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="cta-btn d-none d-sm-block" asp-controller="Account" asp-action="Register">Register as Patient</a>
+                        <a class="cta-btn d-none d-sm-block" asp-controller="Account" asp-action="Login">Login</a>
+                    }
+                </div>
+            </div>
+        </header>
+    }
+
+    <div class="flex-grow-1">
+        <main role="main" class="pb-3 main-content">
+            @RenderBody()
+        </main>
+    </div>
+
+    @if (!hideNavAndFooter)
+    {
+        <footer class="bg-dark text-light py-4 mt-auto">
+            <div class="container-fluid d-flex flex-column flex-md-row justify-content-between align-items-center">
+                <div class="mb-2 mb-md-0">
+                    <span>&copy; 2025 <strong>DocLink</strong>. All rights reserved.</span>
+                </div>
+                <div>
+                    <a asp-controller="Home" asp-action="Privacy" class="text-decoration-none text-light me-3">Privacy Policy</a>
+                    <a asp-controller="Home" asp-action="Services" class="text-decoration-none text-light">Clinic Services</a>
+                </div>
+            </div>
+        </footer>
+    }
+
+    <a href="#" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/popper.js/umd/popper.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        (function () {
+            "use strict";
+
+            function toggleScrolled() {
+                const selectBody = document.querySelector('body');
+                const selectHeader = document.querySelector('#header');
+                if (!selectHeader.classList.contains('scroll-up-sticky') && !selectHeader.classList.contains('sticky-top') && !selectHeader.classList.contains('fixed-top')) return;
+                window.scrollY > 100 ? selectBody.classList.add('scrolled') : selectBody.classList.remove('scrolled');
+            }
+
+            document.addEventListener('scroll', toggleScrolled);
+            window.addEventListener('load', toggleScrolled);
+
+            const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
+
+            function mobileNavToggle() {
+                document.querySelector('body').classList.toggle('mobile-nav-active');
+                mobileNavToggleBtn.classList.toggle('bi-list');
+                mobileNavToggleBtn.classList.toggle('bi-x');
+            }
+            mobileNavToggleBtn.addEventListener('click', mobileNavToggle);
+
+            document.querySelectorAll('#navmenu a').forEach(navmenu => {
+                navmenu.addEventListener('click', () => {
+                    if (document.querySelector('.mobile-nav-active')) {
+                        mobileNavToggle();
+                    }
+                });
+            });
+
+            let scrollTop = document.querySelector('.scroll-top');
+
+            function toggleScrollTop() {
+                if (scrollTop) {
+                    window.scrollY > 100 ? scrollTop.classList.add('active') : scrollTop.classList.remove('active');
+                }
+            }
+            scrollTop.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            window.addEventListener('load', toggleScrollTop);
+            document.addEventListener('scroll', toggleScrollTop);
+        })();
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

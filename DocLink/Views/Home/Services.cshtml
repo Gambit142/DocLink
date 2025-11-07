@@ -1,0 +1,138 @@
+﻿@{
+    ViewData["Title"] = "Services";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main id="services" class="services section my-5 py-4">
+    <div class="container section-title" data-aos="fade-up">
+        <h2>Comprehensive Care Designed for You</h2>
+        <p>The DocLink offers a wide range of medical services, delivered with expertise and compassion, to support your health journey at every stage of life.</p>
+    </div>
+
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="service-item position-relative">
+                    <div class="icon">
+                        <i class="fas fa-notes-medical"></i>
+                    </div>
+                    <a asp-controller="Home" asp-action="Services" class="stretched-link">
+                        <h3>General Practice & Family Care</h3>
+                    </a>
+                    <p>Your primary point of contact for all health concerns. We provide routine check-ups, preventative screenings, vaccinations, and manage chronic conditions with a focus on holistic well-being for your entire family.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-item position-relative">
+                    <div class="icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <a asp-controller="Home" asp-action="Services" class="stretched-link">
+                        <h3>Advanced Cardiology Services</h3>
+                    </a>
+                    <p>Dedicated to your heart health, our cardiologists offer state-of-the-art diagnostics, personalized treatment plans for various heart conditions, and expert guidance on cardiovascular wellness and prevention.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="service-item position-relative">
+                    <div class="icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <a asp-controller="Home" asp-action="Services" class="stretched-link">
+                        <h3>Neurology & Brain Health</h3>
+                    </a>
+                    <p>Our neurology department specializes in diagnosing and treating disorders of the brain, spinal cord, and nervous system. We provide comprehensive care for conditions ranging from migraines to complex neurological diseases.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="service-item position-relative">
+                    <div class="icon">
+                        <i class="fas fa-lungs"></i>
+                    </div>
+                    <a asp-controller="Home" asp-action="Services" class="stretched-link">
+                        <h3>Pulmonology & Respiratory Care</h3>
+                    </a>
+                    <p>Breathe easier with our expert pulmonology services. We diagnose and treat a wide array of respiratory conditions, including asthma, COPD, and lung infections, focusing on improving your lung function and quality of life.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                <div class="service-item position-relative">
+                    <div class="icon">
+                        <i class="fas fa-bone"></i>
+                    </div>
+                    <a asp-controller="Home" asp-action="Services" class="stretched-link">
+                        <h3>Orthopedics & Musculoskeletal Health</h3>
+                    </a>
+                    <p>Regain your mobility and comfort with our orthopedic specialists. We offer comprehensive care for injuries and conditions affecting bones, joints, ligaments, and muscles, from diagnosis to rehabilitation.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                <div class="service-item position-relative">
+                    <div class="icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <a asp-controller="Home" asp-action="Services" class="stretched-link">
+                        <h3>Compassionate Pediatrics</h3>
+                    </a>
+                    <p>Our pediatric team provides gentle, expert medical care for infants, children, and adolescents. We are dedicated to supporting their healthy growth, development, and overall well-being through every stage of childhood.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="700">
+                <div class="service-item position-relative">
+                    <div class="icon">
+                        <i class="fas fa-hand-holding-medical"></i>
+                    </div>
+                    <a asp-controller="Home" asp-action="Services" class="stretched-link">
+                        <h3>Dermatology & Skin Health</h3>
+                    </a>
+                    <p>From common skin conditions like acne and eczema to complex dermatological issues, our specialists provide expert diagnosis and treatment to help you achieve healthy, radiant skin.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="800">
+                <div class="service-item position-relative">
+                    <div class="icon">
+                        <i class="fas fa-procedures"></i>
+                    </div>
+                    <a asp-controller="Home" asp-action="Services" class="stretched-link">
+                        <h3>Gastroenterology & Digestive Health</h3>
+                    </a>
+                    <p>Specialized care for disorders of the digestive system. Our gastroenterologists provide advanced diagnostics and treatment for conditions affecting the esophagus, stomach, intestines, liver, and pancreas.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="900">
+                <div class="service-item position-relative">
+                    <div class="icon">
+                        <i class="fas fa-venus"></i>
+                    </div>
+                    <a asp-controller="Home" asp-action="Services" class="stretched-link">
+                        <h3>Women's Health & Gynecology</h3>
+                    </a>
+                    <p>Comprehensive healthcare tailored to women's unique needs, including routine gynecological exams, family planning, prenatal care, and menopause management, delivered with sensitivity and expertise.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+@section Scripts {
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            AOS.init({
+                duration: 600,
+                easing: 'ease-in-out',
+                once: true,
+                mirror: false
+            });
+        });
+    </script>
+}

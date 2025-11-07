@@ -1,0 +1,58 @@
+﻿@model DocLink.ViewModels.LoginWith2faViewModel
+@{
+    // Set page title
+    ViewData["Title"] = "Two-factor authentication";
+}
+
+<!-- Main row container -->
+<div class="row">
+    <!-- Column for 2FA form -->
+    <div class="col-md-6">
+        <!-- Display page title -->
+        <h2>@ViewData["Title"]</h2>
+        <hr />
+        <!-- Instructions for 2FA login -->
+        <p>Your login is protected with an authenticator app. Enter your authenticator code below.</p>
+
+        <!-- 2FA login form with return URL -->
+        <form method="post" asp-route-returnUrl="@ViewData["ReturnUrl"]">
+            <!-- Hidden field for RememberMe -->
+            <input asp-for="RememberMe" type="hidden" />
+            <!-- Display validation errors -->
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <!-- Two-Factor Code input field -->
+            <div class="form-group">
+                <label asp-for="TwoFactorCode"></label>
+                <input asp-for="TwoFactorCode" class="form-control" autocomplete="off" />
+                <span asp-validation-for="TwoFactorCode" class="text-danger"></span>
+            </div>
+
+            <!-- Remember Machine checkbox -->
+            <div class="form-group">
+                <div class="checkbox">
+                    <label asp-for="RememberMachine">
+                        <input asp-for="RememberMachine" />
+                        @Html.DisplayNameFor(m => m.RememberMachine)
+                    </label>
+                </div>
+            </div>
+
+            <!-- Submit button -->
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Log in</button>
+            </div>
+        </form>
+
+        <!-- Link to recovery code login -->
+        <p>
+            Don't have access to your authenticator device? You can
+            <a asp-action="LoginWithRecoveryCode" asp-route-returnUrl="@ViewData["ReturnUrl"]">log in with a recovery code</a>.
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Include validation scripts -->
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

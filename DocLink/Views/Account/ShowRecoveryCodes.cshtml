@@ -1,0 +1,39 @@
+﻿@model DocLink.ViewModels.Enable2faViewModel
+
+@{
+    ViewData["Title"] = "Recovery codes";
+}
+
+<h2>@ViewData["Title"]</h2>
+<div class="alert alert-warning" role="alert">
+    <p>
+        <strong>Put these codes in a safe place.</strong>
+    </p>
+    <p>
+        If you lose your device and don't have the recovery codes you will lose access to your account.
+    </p>
+</div>
+@if (Model.NeedsToChangePassword)
+{
+    <div class="alert alert-warning">
+        As a doctor, you must change your default password to continue.
+        <a asp-action="ChangePassword" class="btn btn-primary">Change Password</a>
+    </div>
+}
+<div class="row">
+    <div class="col-md-12">
+        @for (var row = 0; row < Model.RecoveryCodes.Count(); row += 2)
+        {
+            <code>@Model.RecoveryCodes[row]</code>
+
+            <text>&nbsp;</text>
+
+            <code>@Model.RecoveryCodes[row + 1]</code>
+
+            <br />
+        }
+    </div>
+</div>
+<form asp-action="RecoveryCodesConfirmed" method="post">
+    <button type="submit" class="btn btn-success">Done</button>
+</form>

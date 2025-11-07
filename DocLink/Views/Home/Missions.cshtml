@@ -1,0 +1,90 @@
+﻿@{
+    ViewData["Title"] = "Our Mission & Values";
+}
+
+<section class="container py-5 mission-container">
+    <h2 class="text-center fw-bold text-primary mb-4 display-6">
+        Our Enduring Mission & Core Values
+    </h2>
+    <p class="text-center lead text-muted mb-5 description">
+        At DocLink, our purpose is clear: to empower our community with exceptional healthcare that is both compassionate and accessible. We are driven by a set of core values that shape every interaction and decision.
+    </p>
+
+    <div class="row align-items-center mb-5 shadow-sm rounded bg-light p-4">
+        <div class="col-md-6 mb-4 mb-md-0">
+            <img src="https://placehold.co/600x400/e6f7ff/007bff?text=Our+Mission"
+                 class="img-fluid rounded-3" alt="Our Mission" />
+        </div>
+        <div class="col-md-6">
+            <h3 class="fw-semibold text-secondary mb-3">Our Guiding Mission</h3>
+            <p class="text-muted fs-5">
+                To foster a healthier, happier community by delivering personalized, comprehensive, and empathetic medical care. We strive to be a trusted partner in each patient's wellness journey, integrating the latest medical advancements with a deep commitment to individual needs.
+            </p>
+            <p class="text-muted">
+                We believe that true health extends beyond treatment, encompassing education, prevention, and a supportive environment where patients feel empowered and cared for.
+            </p>
+        </div>
+    </div>
+
+    <div class="row align-items-center shadow-sm rounded bg-white p-4 flex-row-reverse">
+        <div class="col-md-6 mb-4 mb-md-0">
+            <img src="https://placehold.co/600x400/ffe6e6/dc3545?text=Our+Values"
+                 class="img-fluid rounded-3" alt="Our Values" />
+        </div>
+        <div class="col-md-6">
+            <h3 class="fw-semibold text-secondary mb-3">Values That Define Us</h3>
+            <ul class="list-unstyled">
+                <li class="mb-3 d-flex align-items-start">
+                    <i class="fas fa-hand-holding-heart text-primary fa-lg me-3 mt-1"></i>
+                    <div>
+                        <strong>Compassion:</strong> We approach every patient with empathy, understanding their unique circumstances and providing comfort and support.
+                    </div>
+                </li>
+                <li class="mb-3 d-flex align-items-start">
+                    <i class="fas fa-award text-primary fa-lg me-3 mt-1"></i>
+                    <div>
+                        <strong>Excellence:</strong> We are committed to the highest standards of medical practice and delivering superior patient outcomes through meticulous care.
+                    </div>
+                </li>
+                <li class="mb-3 d-flex align-items-start">
+                    <i class="fas fa-shield-alt text-primary fa-lg me-3 mt-1"></i>
+                    <div>
+                        <strong>Integrity:</strong> We operate with honesty, transparency, and ethics, building trust with our patients and team.
+                    </div>
+                </li>
+                <li class="mb-3 d-flex align-items-start">
+                    <i class="fas fa-lightbulb text-primary fa-lg me-3 mt-1"></i>
+                    <div>
+                        <strong>Innovation:</strong> We embrace modern medical technologies to improve treatment, diagnostics, and patient experience.
+                    </div>
+                </li>
+                <li class="mb-3 d-flex align-items-start">
+                    <i class="fas fa-users text-primary fa-lg me-3 mt-1"></i>
+                    <div>
+                        <strong>Community:</strong> We are rooted in our neighborhoods, fostering strong relationships and contributing to community well-being.
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <style>
+        .mission-container h2 {
+            font-size: 2.5rem !important;
+            font-weight: 700 !important;
+            font-family: var(--heading-font) !important;
+            color: var(--heading-color) !important;
+            text-align: center !important;
+        }
+
+        .mission-container .description {
+            font-size: 25px !important;
+            color: var(--default-color) !important;
+            font-family: var(--default-font) !important;
+            text-align: center !important;
+            margin-bottom: 2.5rem !important;
+        }
+    </style>
+}

@@ -1,0 +1,33 @@
+﻿@model DocLink.ViewModels.LockoutViewModel
+@{
+    ViewData["Title"] = "Locked out";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h2 class="mb-0">@ViewData["Title"]</h2>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-danger">
+                        <h4 class="alert-heading">Account Locked</h4>
+                        <p>
+                            This account has been locked out due to multiple failed login attempts.
+                            Please try again later or contact support if you believe this is an error.
+                        </p>
+                        <hr />
+                        <p class="mb-0">
+                            <a asp-action="ForgotPassword" class="alert-link">Forgot your password?</a>
+                        </p>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <a asp-action="Login" class="btn btn-primary">Return to Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

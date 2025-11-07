@@ -1,0 +1,362 @@
+﻿@model DocLink.ViewModels.PatientAppointmentViewModel
+@using DocLink.Models
+
+@{
+    ViewData["Title"] = "Reschedule Appointment";
+}
+
+<section class="container my-5 py-5 bg-light rounded-4 shadow-sm animate__animated animate__fadeIn">
+    <h2 class="text-center fw-bold text-primary mb-4">Reschedule Your Appointment</h2>
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div id="errorContainer" class="alert alert-danger alert-dismissible fade show d-none" role="alert">
+                <span id="errorMessage"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            <form asp-action="Reschedule" method="post" class="needs-validation" novalidate id="rescheduleForm">
+                <input type="hidden" asp-for="Id" />
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Health Concern</label>
+                    <select asp-for="HealthConcern" class="form-select" id="healthConcern" required>
+                        <option value="">Select a health concern</option>
+                        @foreach (var concern in ViewBag.HealthConcerns)
+                        {
+                            <option value="@concern" selected="@(concern.ToString() == Model.HealthConcern.ToString())">@concern</option>
+                        }
+                    </select>
+                    <div class="invalid-feedback">Please select a health concern.</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Doctor</label>
+                    <select asp-for="DoctorId" class="form-select" id="doctorSelect" required>
+                        <option value="">Select a doctor</option>
+                        @foreach (var doctor in ViewBag.Doctors)
+                        {
+                            <option value="@doctor.Id" selected="@(doctor.Id == Model.DoctorId)">@doctor.FullName (@doctor.Speciality)</option>
+                        }
+                    </select>
+                    <div class="invalid-feedback">Please select a doctor.</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Available Date & Time</label>
+                    <div id="calendar"></div>
+                    <input type="hidden" asp-for="StartTime" id="startTime" value="@Model.StartTime.ToString("o")" required />
+                    <input type="hidden" asp-for="EndTime" id="endTime" value="@Model.EndTime.ToString("o")" required />
+                    <div class="invalid-feedback">Please select a time slot.</div>
+                    <div id="selectedTime" class="form-text">
+                        Selected: @Model.StartTime.ToString("g") - @Model.EndTime.ToString("t")
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Symptoms" class="form-label fw-semibold">Reason/Symptoms</label>
+                    <textarea asp-for="Symptoms" class="form-control" rows="4" required>@Model.Symptoms</textarea>
+                    <div class="invalid-feedback">Please provide a reason or symptoms.</div>
+                </div>
+                <div class="mb-3 form-check">
+                    <input asp-for="IsRecurring" type="checkbox" class="form-check-input" id="isRecurring" checked="@Model.IsRecurring" />
+                    <label class="form-check-label" for="isRecurring">Recurring Appointment</label>
+                </div>
+                <div id="recurringOptions" class="mb-3" style="display: @(Model.IsRecurring ? "block" : "none");">
+                    <label asp-for="RecurrenceIntervalDays" class="form-label fw-semibold">Recurrence Interval (Days)</label>
+                    <select asp-for="RecurrenceIntervalDays" class="form-select">
+                        <option value="7" selected="@(Model.RecurrenceIntervalDays == 7)">Weekly</option>
+                        <option value="14" selected="@(Model.RecurrenceIntervalDays == 14)">Biweekly</option>
+                    </select>
+                    <label asp-for="RecurrenceCount" class="form-label fw-semibold mt-2">Number of Recurrences</label>
+                    <input asp-for="RecurrenceCount" type="number" class="form-control" min="1" max="4" value="@Model.RecurrenceCount" />
+                </div>
+                <button type="submit" class="btn btn-primary rounded-pill px-4" id="submitButton">Reschedule Appointment</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+    <script src="/lib/microsoft-signalr/signalr.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <partial name="_ValidationScriptsPartial" />
+    <style>
+        section {
+            background: linear-gradient(180deg, #ffffff, #f8f9fa);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-control, .form-select {
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .form-control:focus, .form-select:focus {
+                border-color: #007bff;
+                box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+            }
+
+        .btn-primary {
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                background-color: #0056b3;
+            }
+
+        #calendar {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .fc-daygrid-day:hover {
+            background-color: #e9ecef;
+        }
+
+        .fc-day-disabled {
+            background-color: #f8f9fa !important;
+            opacity: 0.6;
+        }
+
+        .fc-event {
+            background-color: #3b82f6;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            .fc-event:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+
+        .fc-event-cancelled {
+            background-color: #f87171 !important;
+            border: none !important;
+            opacity: 0.85;
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var calendarEl = document.getElementById('calendar');
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                selectable: true,
+                selectAllow: function (info) {
+                    // Allow selection only for today and future dates
+                    const now = new Date();
+                    return new Date(info.startStr) >= new Date(now.toDateString());
+                },
+                events: {
+                    url: '/Appointment/GetPatientAppointments',
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json'
+                    },
+                    failure: function (error) {
+                        console.error('Error fetching patient appointments:', error);
+                    },
+                    success: function (data) {
+                        console.log('Fetched patient appointments:', data);
+                    }
+                },
+                eventTimeFormat: {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                },
+                eventDidMount: function (info) {
+                    if (info.event.extendedProps.status === 'Cancelled') {
+                        info.el.classList.add('fc-event-cancelled');
+                    }
+                },
+                select: async function (info) {
+                    var doctorId = document.getElementById('doctorSelect').value;
+                    if (!doctorId) {
+                        alert('Please select a doctor first.');
+                        return;
+                    }
+                    try {
+                        var slots = await fetchSlots(doctorId, info.startStr);
+                        showTimeSlots(slots, info.startStr);
+                    } catch (error) {
+                        console.error('Error fetching slots:', error);
+                        alert('Failed to load time slots. The doctor may not have a schedule for this day.');
+                    }
+                }
+            });
+            calendar.render();
+
+            document.getElementById('healthConcern').addEventListener('change', async function () {
+                var concern = this.value;
+                if (concern) {
+                    try {
+                        var response = await fetch(`/Appointment/GetDoctorsByHealthConcern?healthConcern=${concern}`);
+                        if (!response.ok) throw new Error('Failed to fetch doctors: ' + response.statusText);
+                        var doctors = await response.json();
+                        var doctorSelect = document.getElementById('doctorSelect');
+                        doctorSelect.innerHTML = '<option value="">Select a doctor</option>';
+                        doctors.forEach(d => {
+                            var option = document.createElement('option');
+                            option.value = d.id;
+                            option.text = `${d.fullName} (${d.speciality})`;
+                            option.selected = d.id === '@Model.DoctorId';
+                            doctorSelect.appendChild(option);
+                        });
+                    } catch (error) {
+                        console.error('Error fetching doctors:', error);
+                        alert('Failed to load doctors. Please try again.');
+                    }
+                } else {
+                    document.getElementById('doctorSelect').innerHTML = '<option value="">Select a doctor</option>';
+                }
+            });
+
+            document.getElementById('isRecurring').addEventListener('change', function () {
+                document.getElementById('recurringOptions').style.display = this.checked ? 'block' : 'none';
+            });
+
+            const connection = new signalR.HubConnectionBuilder()
+                .withUrl('/appointmentHub')
+                .build();
+
+            connection.on('SlotLocked', (doctorId, startTime) => {
+                if (document.getElementById('doctorSelect').value === doctorId) {
+                    calendar.refetchEvents();
+                }
+            });
+
+            connection.on('SlotReleased', (doctorId, startTime) => {
+                if (document.getElementById('doctorSelect').value === doctorId) {
+                    calendar.refetchEvents();
+                }
+            });
+
+            connection.start().catch(err => console.error('SignalR connection error:', err));
+
+            async function fetchSlots(doctorId, date) {
+                try {
+                    var response = await fetch(`/Appointment/GetAvailableSlots?doctorId=${doctorId}&date=${date}`);
+                    if (!response.ok) throw new Error(`HTTP error! Status: ${response.status} ${response.statusText}`);
+                    var slots = await response.json();
+                    if (!Array.isArray(slots)) throw new Error('Invalid slots response');
+                    // Filter out past times for today
+                    const now = new Date();
+                    if (new Date(date).toDateString() === now.toDateString()) {
+                        slots = slots.filter(slot => new Date(slot.startTime) >= now);
+                    }
+                    return slots;
+                } catch (error) {
+                    console.error('Fetch slots error:', error);
+                    throw error;
+                }
+            }
+
+            function showTimeSlots(slots, date) {
+                var modal = document.createElement('div');
+                modal.className = 'modal fade';
+                modal.innerHTML = `
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Select Time Slot for ${new Date(date).toLocaleDateString()}</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                ${slots.length > 0 ? slots.map(slot => `
+                                    <button class="btn btn-outline-primary mb-2 w-100 slot-btn"
+                                            data-start="${slot.startTime}"
+                                            data-end="${slot.endTime}">
+                                        ${new Date(slot.startTime).toLocaleTimeString()} - ${new Date(slot.endTime).toLocaleTimeString()}
+                                    </button>
+                                `).join('') : '<p>No available slots for this date. Please select another date or contact support.</p>'}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+                var bsModal = new bootstrap.Modal(modal);
+                bsModal.show();
+
+                document.querySelectorAll('.slot-btn').forEach(btn => {
+                    btn.addEventListener('click', async function () {
+                        var startTime = this.dataset.start;
+                        var endTime = this.dataset.end;
+                        document.getElementById('startTime').value = startTime;
+                        document.getElementById('endTime').value = endTime;
+                        document.getElementById('selectedTime').textContent = `Selected: ${new Date(startTime).toLocaleString()} - ${new Date(endTime).toLocaleTimeString()}`;
+                        try {
+                            await connection.invoke('LockSlot', document.getElementById('doctorSelect').value, startTime);
+                        } catch (error) {
+                            console.error('Error locking slot:', error);
+                            alert('Failed to lock slot. Please try again.');
+                        }
+                        bsModal.hide();
+                        modal.remove();
+                    });
+                });
+            }
+
+            var form = document.getElementById('rescheduleForm');
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                if (!form.checkValidity()) {
+                    event.stopPropagation();
+                    form.classList.add('was-validated');
+                    alert('Please fill out all required fields correctly, including a valid time slot.');
+                    return;
+                }
+
+                var submitButton = document.getElementById('submitButton');
+                submitButton.disabled = true;
+                var errorContainer = document.getElementById('errorContainer');
+                var errorMessage = document.getElementById('errorMessage');
+
+                fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: {
+                        'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value,
+                        'Accept': 'application/json'
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        return response.json().then(err => { throw new Error(err.message || 'Failed to reschedule appointment'); });
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.success) {
+                        window.location.href = '@Url.Action("PatientDashboard", "Appointment")';
+                    } else {
+                        throw new Error(data.message || 'Validation errors occurred');
+                    }
+                })
+                .catch(error => {
+                    console.error('Form submission error:', error);
+                    errorMessage.textContent = error.message;
+                    errorContainer.classList.remove('d-none');
+                    submitButton.disabled = false;
+                });
+                form.classList.add('was-validated');
+            });
+        });
+    </script>
+}

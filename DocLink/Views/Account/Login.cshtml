@@ -1,0 +1,62 @@
+﻿@model DocLink.ViewModels.LoginViewModel
+@{
+    // Set page title
+    ViewData["Title"] = "Log In";
+}
+
+<!-- Container for the login form -->
+<div class="auth-container" onclick>
+    <div class="top"></div>
+    <div class="bottom"></div>
+    <!-- Center content for form -->
+    <div class="center">
+        <!-- Display page title -->
+        <h2>@ViewData["Title"]</h2>
+        <!-- Login form with return URL -->
+        <form asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+            <!-- Display validation errors -->
+            <div asp-validation-summary="All" class="alert-danger"></div>
+
+            <!-- Email input field -->
+            <div class="form-group">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" class="form-control" placeholder="Email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <!-- Password input field -->
+            <div class="form-group">
+                <label asp-for="Password"></label>
+                <input asp-for="Password" class="form-control" type="password" placeholder="Password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <!-- Informational message for doctors about 2FA -->
+            <div class="alert alert-info" role="alert">
+                Doctors: After entering your credentials, you will be prompted to set up two-factor authentication after changing your password.
+            </div>
+
+            <!-- Remember Me checkbox -->
+            <div class="form-group">
+                <div class="checkbox">
+                    <label asp-for="RememberMe">
+                        <input asp-for="RememberMe" class="remember-me" />
+                        @Html.DisplayNameFor(m => m.RememberMe)
+                    </label>
+                </div>
+            </div>
+
+            <!-- Submit button -->
+            <button type="submit">Log In</button>
+            <!-- Link to forgot password page -->
+            <p class="text-center mt-3">
+                <a asp-action="ForgotPassword">Forgot your password?</a>
+            </p>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Include validation scripts -->
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

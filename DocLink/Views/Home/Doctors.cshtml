@@ -1,0 +1,163 @@
+﻿@model List<DocLink.ViewModels.DoctorViewModel>
+
+@{
+    ViewData["Title"] = "Our Doctors";
+}
+
+<!-- Doctors Slider Section -->
+<main class="container my-5 py-5 doctor-card-container">
+    <h2 class="text-center fw-bold text-primary mb-4">Meet the Heart of DocLink</h2>
+    <p class="text-center lead text-muted mb-5 description">
+        Our diverse team of highly skilled and compassionate doctors is dedicated to providing you with personalized, evidence-based care. Get to know the experts committed to your health and well-being.
+    </p>
+
+    @if (Model.Any())
+    {
+        <div id="doctorsCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    var doctor = Model[i];
+                    <div class="carousel-item @(i == 0 ? "active" : "")">
+                        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 justify-content-center">
+                            <div class="col">
+                                <div class="card h-100 shadow rounded-4 text-center animate__animated animate__fadeIn">
+                                    <div class="image-container">
+                                        <img src="@doctor.ProfileImageUrl" class="card-img-top rounded-top-4" alt="@doctor.FullName" />
+                                    </div>
+                                    <div class="card-body p-4">
+                                        <h5 class="card-title fw-bold">@doctor.FullName</h5>
+                                        <p class="card-text text-primary fw-semibold">@doctor.Speciality</p>
+                                        <p class="card-text text-muted small">@doctor.ProfessionalSummary</p>
+                                        <ul class="list-unstyled d-flex justify-content-center mt-3">
+                                            <li class="mx-2">
+                                                <a href="#" class="text-primary"><i class="fab fa-twitter fa-lg"></i></a>
+                                            </li>
+                                            <li class="mx-2">
+                                                <a href="#" class="text-primary"><i class="fab fa-linkedin fa-lg"></i></a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#doctorsCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon custom-carousel-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#doctorsCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon custom-carousel-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    }
+    else
+    {
+        <p class="text-center text-muted">No doctors found.</p>
+    }
+</main>
+
+
+@section Scripts {
+    <!-- Animate.css for subtle animations -->
+    @* <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" /> *@
+    <style>
+        .doctor-card-container h2 {
+            font-size: 2.5rem !important;
+            font-weight: 700 !important;
+            font-family: var(--heading-font) !important;
+            color: var(--heading-color) !important;
+            text-align: center !important;
+        }
+
+        .doctor-card-container .description {
+            font-size: 25px !important;
+            color: var(--default-color) !important;
+            font-family: var(--default-font) !important;
+            text-align: center !important;
+            margin-bottom: 2.5rem !important;
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            padding-top: 75%; /* 4:3 aspect ratio */
+            overflow: hidden;
+        }
+
+            .image-container img {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: contain; /* Preserve image proportions */
+                border: 2px solid #e9ecef; /* Subtle border */
+                border-radius: 8px 8px 0 0;
+            }
+
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            background: linear-gradient(180deg, #ffffff, #f8f9fa);
+        }
+
+            .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+            }
+
+        .carousel-item {
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .custom-carousel-icon {
+            background-color: #007bff;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .carousel-control-prev, .carousel-control-next {
+            width: 5%;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+            .carousel-control-prev:hover, .carousel-control-next:hover {
+                opacity: 1;
+                background: rgba(0, 0, 0, 0.1);
+            }
+
+        .carousel-control-prev-icon.custom-carousel-icon::before {
+            content: '\f053'; /* Font Awesome chevron-left */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 24px;
+            color: #fff;
+        }
+
+        .carousel-control-next-icon.custom-carousel-icon::before {
+            content: '\f054'; /* Font Awesome chevron-right */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 24px;
+            color: #fff;
+        }
+
+        .doctor-card-container {
+            background: #f8f9fa;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+
+    </style>
+}

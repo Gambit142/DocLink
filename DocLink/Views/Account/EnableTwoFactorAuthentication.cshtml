@@ -1,0 +1,67 @@
+﻿@model DocLink.ViewModels.Enable2faViewModel
+
+@{
+    // Set page title
+    ViewData["Title"] = "Set up Two-Factor Authentication";
+}
+
+<!-- Main container with margin -->
+<div class="container mt-5">
+    <!-- Center the content -->
+    <div class="row justify-content-center">
+        <!-- Card column with medium width -->
+        <div class="col-md-6">
+            <!-- Card for 2FA setup -->
+            <div class="card">
+                <!-- Card header with primary background -->
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0" style="color: #fff;">Set up Two-Factor Authentication</h4>
+                </div>
+                <!-- Card body with instructions and form -->
+                <div class="card-body">
+                    <!-- Instructions for setting up 2FA -->
+                    <p class="alert alert-info">
+                        To set up two-factor authentication:
+                        <ol>
+                            <li>Download an authenticator app like <a href="https://go.microsoft.com/fwlink/?Linkid=825072">Microsoft Authenticator</a> or <a href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2">Google Authenticator</a>.</li>
+                            <li>Scan the QR code below or enter this key manually: <strong>@Model.SharedKey</strong></li>
+                            <li>Enter the 6-digit code from your authenticator app below.</li>
+                        </ol>
+                    </p>
+                    <!-- Display QR code -->
+                    <div class="text-center mb-3">
+                        <img src="@Url.Action("GenerateQrCode", new { authenticatorUri = Model.AuthenticatorUri })" alt="QR Code" class="img-fluid" style="max-width: 200px;" />
+                    </div>
+                    <!-- Form for 2FA verification -->
+                    <form asp-action="EnableTwoFactorAuthentication" method="post">
+                        <!-- Hidden fields for user data -->
+                        <input type="hidden" asp-for="UserId" />
+                        <input type="hidden" asp-for="SharedKey" />
+                        <input type="hidden" asp-for="AuthenticatorUri" />
+                        <!-- Display model validation errors -->
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <!-- Verification code input -->
+                        <div class="form-group mb-3">
+                            <label asp-for="Code" class="form-label">Verification Code</label>
+                            <input asp-for="Code" class="form-control" placeholder="Enter 6-digit code" autocomplete="off" />
+                            <span asp-validation-for="Code" class="text-danger"></span>
+                        </div>
+                        <!-- Submit button -->
+                        <button type="submit" class="btn btn-primary w-100">Verify</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Include validation scripts -->
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Fade out validation errors after 5 seconds
+        setTimeout(function() {
+            $('.validation-summary-errors, .field-validation-error').fadeOut('slow');
+        }, 5000);
+    </script>
+}

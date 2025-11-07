@@ -1,0 +1,20 @@
+﻿@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="container mt-5">
+    <h1 class="text-danger">Error</h1>
+    <h2 class="text-danger">An error occurred while processing your request.</h2>
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger mt-4">
+            <h3>Error Details</h3>
+            <p>@ViewBag.ErrorMessage</p>
+        </div>
+    }
+
+    <p class="mt-4">
+        <a href="/" class="btn btn-primary">Return to Home</a>
+    </p>
+</div>
